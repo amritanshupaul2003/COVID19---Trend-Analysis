@@ -1,0 +1,15 @@
+import csv
+with open('full_grouped.csv', 'r', encoding='utf-8') as f:
+    reader = csv.reader(f)
+    header = next(reader)
+    print("Columns:", header)
+    rows = list(reader)
+    print(f"Total rows: {len(rows)}")
+    print(f"First row: {rows[0]}")
+    print(f"Last row: {rows[-1]}")
+    dates = set(r[0] for r in rows)
+    countries = set(r[1] for r in rows)
+    print(f"Date range: {min(dates)} to {max(dates)}")
+    print(f"Number of countries: {len(countries)}")
+    who_regions = set(r[-1] for r in rows)
+    print(f"WHO Regions: {who_regions}")
